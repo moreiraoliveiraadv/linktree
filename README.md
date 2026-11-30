@@ -33,7 +33,6 @@ No fim de `links/index.html`, no bloco `PERFIL`:
 - `whatsapp`, `mensagemWhatsapp`: número e mensagem pronta
 - `email`, `assuntoEmail`: e-mail e assunto
 - `site`: site institucional
-- `pdf`: material para download
 - `supabaseUrl`, `supabaseKey`: projeto Supabase e chave pública (anon/publishable)
 - `umamiId`: contador de cliques extra, opcional (cloud.umami.is)
 

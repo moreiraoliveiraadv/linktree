@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moreira · Oliveira Advocacia</title>
-<meta name="description" content="Moreira · Oliveira Advocacia · consultoria tributária e empresarial em Brasília/DF. Fale conosco e acesse nossos materiais.">
+<meta name="description" content="Moreira · Oliveira Advocacia · consultoria tributária e empresarial em Brasília/DF. Fale conosco.">
 <meta name="theme-color" content="#1C2B3A">
 <link rel="canonical" href="https://www.moreiraoliveira.adv.br/links/">
 
@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -36,10 +36,7 @@
     --nevoa: #D5DADD;
     --papel: #F5F4F0;
 
-    --serif-display: "Bodoni Moda", "Didot", Georgia, serif;
     --sans: "Jost", "Futura", system-ui, sans-serif;
-    --titulo-peso: 600;
-    --titulo-opsz: "opsz" 8;   /* menor = traços finos mais grossos */
 
     /* Superfícies chapadas e cantos retos, como pede a identidade visual */
     --superficie: #22344A;
@@ -100,22 +97,6 @@
 
   .lista { display: grid; gap: 8px; }
 
-  /* Card do e-book */
-  .feature { padding: 8px; }
-  .feature figure { position: relative; overflow: hidden; height: clamp(130px, calc(100svh - 470px), 232px); background: var(--marinho); }
-  .feature img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; display: block; }
-  .badge {
-    position: absolute; top: 10px; right: 10px;
-    width: 38px; height: 38px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--marinho); border: 1px solid var(--linha-forte);
-  }
-  .badge svg { width: 17px; height: 17px; }
-  .cta { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 8px 2px; text-align: center; }
-  .kicker { font-family: var(--serif-display); font-size: 16px; font-weight: var(--titulo-peso); font-variation-settings: var(--titulo-opsz); color: var(--papel); letter-spacing: .005em; }
-  .kicker .sep { color: var(--grafite); margin: 0 .25em; }
-  .cta-text { font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--nevoa); }
-
   /* Linhas de contato */
   .linha {
     display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
@@ -130,70 +111,6 @@
   footer a, footer button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 3px; }
   footer a:hover, footer button:hover { color: var(--nevoa); }
   footer .sep { margin: 0 .6em; }
-
-  /* ---------- Painel do e-book (nome + e-mail) ---------- */
-  dialog.sheet {
-    margin: auto auto 0; width: 100%; max-width: 460px; max-height: none;
-    padding: 0; border: 0; background: transparent; color: var(--papel);
-  }
-  dialog.sheet::backdrop { background: rgba(14, 22, 30, .7); }
-  dialog.sheet[open] .sheet-body { animation: up .5s var(--ease); }
-  @keyframes up { from { transform: translateY(100%); } }
-  .sheet-body {
-    position: relative;
-    margin: 0;
-    padding: 12px 20px calc(22px + env(safe-area-inset-bottom));
-    background: var(--marinho);
-    border-top: 1px solid var(--linha-forte);
-  }
-  .grabber { width: 36px; height: 4px; border-radius: 4px; background: var(--grafite); margin: 0 auto 16px; }
-  .close {
-    position: absolute; top: 14px; right: 14px;
-    width: 32px; height: 32px; border-radius: 50%;
-    display: grid; place-items: center; color: var(--concreto);
-  }
-  .close svg { width: 16px; height: 16px; }
-  .sheet-head { text-align: center; }
-  .sheet-head .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--concreto); }
-  .sheet-head h3 { margin-top: 8px; font-family: var(--serif-display); font-weight: var(--titulo-peso); font-variation-settings: var(--titulo-opsz); font-size: 23px; line-height: 1.2; }
-  .sheet-head p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: var(--nevoa); opacity: .85; }
-
-  .lead-form { display: grid; gap: 10px; margin-top: 20px; }
-  .field { position: relative; }
-  .field input {
-    width: 100%; height: 52px; padding: 18px 14px 6px;
-    border-radius: 0; outline: none;
-    background: var(--superficie);
-    border: 1px solid var(--linha);
-    font-size: 16px; color: var(--papel);
-    transition: border-color .25s var(--ease), background .25s var(--ease);
-  }
-  .field input:focus { border-color: var(--nevoa); }
-  .field label {
-    position: absolute; left: 15px; top: 16px;
-    font-size: 15px; color: var(--concreto); pointer-events: none;
-    transform-origin: left top; transition: transform .2s var(--ease), color .2s;
-  }
-  .field input:focus + label, .field input:not(:placeholder-shown) + label { transform: translateY(-9px) scale(.72); color: var(--nevoa); }
-  .hp { position: absolute; left: -9999px; }
-  .btn-primary {
-    height: 52px; margin-top: 4px;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    background: var(--papel); color: var(--marinho);
-    font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-  }
-  .btn-primary[disabled] { opacity: .6; cursor: progress; }
-  .btn-primary svg { width: 17px; height: 17px; }
-  .fine { margin-top: 4px; font-size: 11px; line-height: 1.45; color: var(--concreto); text-align: center; }
-  .fine a { text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 2px; }
-  .form-error { display: none; font-size: 12.5px; color: #E8B4A8; text-align: center; }
-  .form-error.show { display: block; }
-
-  .unlocked { display: none; text-align: center; }
-  .sheet.done .lead-form, .sheet.done .sheet-head { display: none; }
-  .sheet.done .unlocked { display: block; }
-  .unlocked h3 { font-family: var(--serif-display); font-weight: var(--titulo-peso); font-variation-settings: var(--titulo-opsz); font-size: 23px; }
-  .unlocked p { margin: 8px 0 20px; font-size: 13.5px; color: var(--nevoa); opacity: .85; }
 
   /* Aviso rápido */
   .toast {
@@ -212,7 +129,6 @@
     .lista { gap: 6px; }
     .linha { padding: 11px 16px; }
     footer { margin-top: 12px; }
-    .feature figure { height: clamp(120px, calc(100svh - 400px), 232px); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -229,29 +145,17 @@
   </header>
 
   <section class="lista" aria-label="Links">
-    <!-- 1. E-book (abre o formulário antes do download) -->
-    <a class="card feature" data-link="ebook" data-umami-event="ebook-clique" aria-haspopup="dialog">
-      <figure>
-        <img src="assets/capa-reforma-tributaria.webp" alt="Reforma Tributária: impactos para a indústria de máquinas e equipamentos" width="1200" height="1200" loading="eager" decoding="async">
-        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span>
-      </figure>
-      <span class="cta">
-        <span class="kicker">Reforma Tributária <span class="sep">|</span> VDMA Brasil</span>
-        <span class="cta-text">Clique para download</span>
-      </span>
-    </a>
-
-    <!-- 2. WhatsApp -->
+    <!-- 1. WhatsApp -->
     <a class="card linha" data-link="whatsapp" data-umami-event="whatsapp" target="_blank" rel="noopener">
       <span class="label">WhatsApp</span><small>(61) 99577-6667</small>
     </a>
 
-    <!-- 3. E-mail -->
+    <!-- 2. E-mail -->
     <a class="card linha" data-link="email" data-umami-event="email">
       <span class="label">E-mail</span><small>contato@moreiraoliveira.adv.br</small>
     </a>
 
-    <!-- 4. Site -->
+    <!-- 3. Site -->
     <a class="card linha" data-link="site" data-umami-event="site" target="_blank" rel="noopener">
       <span class="label">Site institucional</span><small>marcoantoniooliveira.adv.br</small>
     </a>
@@ -262,50 +166,6 @@
     <p><button type="button" data-action="share" data-umami-event="compartilhar">Compartilhar</button><span class="sep" aria-hidden="true">·</span><a href="/privacidade/">Política de Privacidade</a></p>
   </footer>
 </main>
-
-<dialog class="sheet" id="ebook" aria-labelledby="ebook-title">
-  <div class="sheet-body">
-    <div class="grabber"></div>
-    <button type="button" class="close" data-action="close" aria-label="Fechar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-
-    <div class="sheet-head">
-      <p class="eyebrow">VDMA Brasil</p>
-      <h3 id="ebook-title">Reforma Tributária</h3>
-      <p>Impactos para a indústria de máquinas e equipamentos. Informe seus dados para baixar o material.</p>
-    </div>
-
-    <!-- Formulário capturado pelo Netlify Forms (aparece em Netlify › Forms › ebook-vdma) -->
-    <form class="lead-form" name="ebook-vdma" method="POST" data-netlify="true" netlify-honeypot="empresa-site" novalidate>
-      <input type="hidden" name="form-name" value="ebook-vdma">
-      <p class="hp"><label>Não preencha: <input name="empresa-site" tabindex="-1" autocomplete="off"></label></p>
-      <div class="field">
-        <input id="lead-nome" name="nome" type="text" autocomplete="name" placeholder=" " required minlength="2">
-        <label for="lead-nome">Nome</label>
-      </div>
-      <div class="field">
-        <input id="lead-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required>
-        <label for="lead-email">E-mail</label>
-      </div>
-      <p class="form-error" role="alert"></p>
-      <button class="btn-primary" type="submit">
-        Baixar material
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
-      </button>
-      <p class="fine">Ao baixar, você autoriza que seus dados sejam utilizados para contato pela Moreira · Oliveira Advocacia, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
-    </form>
-
-    <div class="unlocked">
-      <h3>Tudo pronto</h3>
-      <p>Obrigado!</p>
-      <a class="btn-primary" data-link="pdf" data-umami-event="ebook-download" download="Reforma-Tributaria-VDMA-Moreira-Oliveira.pdf" target="_blank" rel="noopener">
-        Download
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
-      </a>
-    </div>
-  </div>
-</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -320,9 +180,8 @@
     email: "contato@moreiraoliveira.adv.br",
     assuntoEmail: "Contato pelo linktree",
     site: "https://www.marcoantoniooliveira.adv.br/",
-    pdf: "assets/reforma-tributaria-vdma.pdf",
     // Supabase (Project Settings › API): URL do projeto e chave pública (anon ou publishable).
-    // Com os dois preenchidos, nomes, e-mails e cliques vão para o Supabase.
+    // Com os dois preenchidos, os cliques vão para o Supabase.
     supabaseUrl: "https://nnocppxmonsscnyabudd.supabase.co",
     supabaseKey: "sb_publishable_Dsdj26rDSVIiF4e2MxZ31Q_YI_q6UDu",
     // Contador de cliques extra (opcional): "Website ID" do cloud.umami.is
@@ -369,15 +228,12 @@
     if (el) registrar(el.dataset.umamiEvent);
   }, true);
   registrar("visita");
-  const track = (evento) => { registrar(evento); try { window.umami?.track(evento); } catch {} };
 
   /* ---------- Liga os links ---------- */
   const hrefs = {
     site: PERFIL.site,
     whatsapp: `https://wa.me/${PERFIL.whatsapp}?text=${encodeURIComponent(PERFIL.mensagemWhatsapp)}`,
     email: `mailto:${PERFIL.email}?subject=${encodeURIComponent(PERFIL.assuntoEmail)}`,
-    ebook: PERFIL.pdf,
-    pdf: PERFIL.pdf,
   };
   document.querySelectorAll("[data-link]").forEach((el) => { el.href = hrefs[el.dataset.link]; });
 
@@ -401,59 +257,6 @@
     try { await navigator.clipboard.writeText(pageUrl()); toast("Link copiado"); }
     catch { toast(pageUrl()); }
   });
-
-  /* ---------- E-book: nome + e-mail antes do download ---------- */
-  const sheet = document.getElementById("ebook");
-  const form = sheet.querySelector("form");
-  const errorEl = form.querySelector(".form-error");
-  const submitBtn = form.querySelector("button[type=submit]");
-  const LIBERADO = "mo-ebook-vdma";
-  const jaLiberado = () => { try { return localStorage.getItem(LIBERADO) === "1"; } catch { return false; } };
-
-  document.querySelector('[data-link="ebook"]').addEventListener("click", (e) => {
-    e.preventDefault();
-    sheet.classList.toggle("done", jaLiberado());
-    sheet.showModal();
-    if (!jaLiberado()) setTimeout(() => form.querySelector("input[name=nome]").focus({ preventScroll: true }), 350);
-  });
-  sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest('[data-action="close"]')) sheet.close(); });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const nome = form.nome.value.trim();
-    const email = form.email.value.trim();
-    if (nome.length < 2) return showError("Informe seu nome.", form.nome);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError("Informe um e-mail válido.", form.email);
-    showError("");
-
-    submitBtn.disabled = true;
-    try {
-      if (supabaseAtivo) {
-        const res = await supabaseInsert("leads", { nome, email, material: "reforma-tributaria-vdma", pagina: location.pathname, dispositivo });
-        if (!res.ok) throw new Error(res.status);
-      } else if (!local) {
-        // Sem Supabase: usa o Netlify Forms
-        const res = await fetch(location.pathname, {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(new FormData(form)).toString(),
-        });
-        if (!res.ok) throw new Error(res.status);
-      }
-      try { localStorage.setItem(LIBERADO, "1"); } catch {}
-      track("ebook-lead");
-      sheet.classList.add("done");
-    } catch {
-      showError("Não foi possível enviar agora. Tente novamente em instantes.");
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-  function showError(msg, field) {
-    errorEl.textContent = msg;
-    errorEl.classList.toggle("show", !!msg);
-    field?.focus();
-  }
 </script>
 </body>
 </html>
