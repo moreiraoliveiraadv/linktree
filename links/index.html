@@ -105,6 +105,13 @@
   .linha .label { font-size: 15px; color: var(--papel); }
   .linha small { font-size: 12px; color: var(--concreto); letter-spacing: .01em; text-align: right; }
 
+  /* Destaque sutil: mesma linha, com filete claro e fundo um tom acima */
+  .destaque { background: var(--superficie-hover); border-color: rgba(213, 218, 221, .45); }
+  .destaque::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px; background: var(--papel); }
+  .destaque .label { font-weight: 500; letter-spacing: .01em; }
+  .destaque small { color: var(--nevoa); }
+  .destaque:hover { border-color: rgba(213, 218, 221, .7); }
+
   footer { margin-top: 16px; text-align: center; color: var(--concreto); }
   footer p { font-size: 9.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
   footer p + p { margin-top: 7px; letter-spacing: .18em; opacity: .7; }
@@ -145,6 +152,11 @@
   </header>
 
   <section class="lista" aria-label="Links">
+    <!-- Destaque: Legacy Mastery (WhatsApp com mensagem própria) -->
+    <a class="card linha destaque" data-link="legacy" data-umami-event="legacy-mastery" target="_blank" rel="noopener">
+      <span class="label">Legacy Mastery</span><small>Receber apresentação em PDF</small>
+    </a>
+
     <!-- 1. WhatsApp -->
     <a class="card linha" data-link="whatsapp" data-umami-event="whatsapp" target="_blank" rel="noopener">
       <span class="label">WhatsApp</span><small>(61) 99577-6667</small>
@@ -177,6 +189,7 @@
     nome: "Moreira · Oliveira Advocacia",
     whatsapp: "5561995776667",                 // só números (55 + DDD + número)
     mensagemWhatsapp: "Olá! Gostaria de mais informações sobre a Moreira de Oliveira Advocacia",
+    mensagemLegacy: "Olá! Vim pela Legacy Mastery e tenho interesse em receber a apresentação de 03 de Dezembro em PDF.",
     email: "contato@moreiraoliveira.adv.br",
     assuntoEmail: "Contato pelo linktree",
     site: "https://www.marcoantoniooliveira.adv.br/",
@@ -233,6 +246,7 @@
   const hrefs = {
     site: PERFIL.site,
     whatsapp: `https://wa.me/${PERFIL.whatsapp}?text=${encodeURIComponent(PERFIL.mensagemWhatsapp)}`,
+    legacy: `https://wa.me/${PERFIL.whatsapp}?text=${encodeURIComponent(PERFIL.mensagemLegacy)}`,
     email: `mailto:${PERFIL.email}?subject=${encodeURIComponent(PERFIL.assuntoEmail)}`,
   };
   document.querySelectorAll("[data-link]").forEach((el) => { el.href = hrefs[el.dataset.link]; });
