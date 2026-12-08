@@ -22,7 +22,7 @@ shoppings/
   img/                               logos, fotos e trama
 links/
   index.html                         página (HTML, CSS e JS num arquivo só)
-  assets/                            logo, monograma, trama, capa e PDF do material VDMA
+  assets/                            logo, monograma, trama, capas e PDFs dos materiais
 _redirects                           /links → /links/ (Netlify)
 ```
 
@@ -33,6 +33,7 @@ No fim de `links/index.html`, no bloco `PERFIL`:
 - `whatsapp`, `mensagemWhatsapp`: número e mensagem pronta
 - `email`, `assuntoEmail`: e-mail e assunto
 - `site`: site institucional
+- `pdf`, `material`: PDF do material em destaque e o nome gravado na coluna `material` dos leads
 - `supabaseUrl`, `supabaseKey`: projeto Supabase e chave pública (anon/publishable)
 - `umamiId`: contador de cliques extra, opcional (cloud.umami.is)
 
